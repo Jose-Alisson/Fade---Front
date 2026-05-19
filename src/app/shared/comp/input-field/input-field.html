@@ -1,0 +1,13 @@
+<div class="field flex flex-col rounded-[16px] relative" [class.error]="hasError">
+    <input type="text" [attr.id]="'field-'+ title()" [placeholder]="placeholder()" [(ngModel)]="value"
+        (focus)="OnTouched && OnTouched()" (input)="onChange && onChange(value)" required>
+    <label for="field-{{title()}}" class="absolute text-gray-400">{{title()}}</label>
+</div>
+
+@if (hasError) {
+<div class="errors">
+    @for (error of errors; track error) {
+    <span class="error-msg">{{ error }}</span>
+    }
+</div>
+}

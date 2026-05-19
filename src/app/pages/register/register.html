@@ -1,0 +1,12 @@
+<div class="text">
+    <h1 class="text-4xl font-bold">Crie sua conta</h1>
+    <p>Preencha seus dados para começar.</p>
+</div>
+<div class="fields flex flex-col gap-6" [formGroup]="registerForm">
+    <fade-input-field title="Nome" formControlName="name" placeholder="Digite seu nome"></fade-input-field>
+    <fade-input-field title="Email" formControlName="email" placeholder="Digite seu e-mail"></fade-input-field>
+    <fade-input-field title="Password" formControlName="password" placeholder="Digite sua senha"></fade-input-field>
+    <fade-drop-down title="intenção" formControlName="intent" placeholder="Digite intenção da conta" [options]="options"></fade-drop-down>
+</div>
+<a [routerLink]="['/auth/login']">Já tenho acesso, <span class="text-[#01db01]">Entrar</span></a>
+<button (click)="register()" class="bg-[#01db01] p-4 rounded-[16px] font-bold">Registra-se</button>

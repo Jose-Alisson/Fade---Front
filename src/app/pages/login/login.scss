@@ -1,0 +1,16 @@
+:host{
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    position: relative;
+    z-index: 10;
+}
+
+button{
+    transition: 0.2s;
+    text-transform: uppercase;
+
+    &:hover{
+        transform: scale(0.95);
+    }
+}

@@ -1,0 +1,17 @@
+.ia {
+  position: fixed;
+  right: 22px;
+  bottom: 80px;
+
+  &:hover button{
+    transform: translateY(-12px);
+  }
+
+  button {
+    transition: 0.2s;
+    background: #0a0a0a;
+    border: 1px solid color-mix(in srgb, white 10%, transparent);
+    padding: 12px 18px;
+    border-radius: 12px;
+  }
+}

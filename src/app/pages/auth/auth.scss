@@ -1,0 +1,41 @@
+:host{
+    display: flex;
+}
+
+.blur- {
+    top: 0;
+    left: 0;
+    content: '';
+    width: 290px;
+    height: 290px;
+    filter: blur(150px);
+    border-radius: 50%;
+    background: #01db01;
+    position: absolute;
+    animation: floating infinite ease-in-out 10s;
+}
+
+@keyframes floating {
+    0%{
+        top: 0;
+    }
+
+    50%{
+        top: 50%;
+    }
+
+    100%{
+        top: 0;
+    }
+}
+
+
+@media screen and (max-width: 720px){
+    .left{
+        display: none;
+    }
+
+    .right .content{
+        width: 95%;
+    }
+}

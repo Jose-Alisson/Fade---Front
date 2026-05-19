@@ -1,0 +1,66 @@
+<ng-template #lessonTemplate>
+    @if ($lesson | async; as lesson) {
+    <div class="card">
+        <h1 class="text-4xl font-bold">{{lesson?.title}}</h1>
+        <p>{{lesson?.summary}}</p>
+        <p class="text-sm text-gray-400">{{lesson?.objective}}</p>
+    </div>
+    @for (content of lesson?.contents; track $index) {
+    <div class="card">
+        <div class="flex gap-2 items-center">
+            <h2 class="text-xl">{{content?.title}}</h2>
+            <span class="difficulty">{{content.difficulty}}</span>
+        </div>
+        <p class="text-sm text-gray-300">{{content?.description}}</p>
+    </div>
+    }
+    <div class="card">
+        <div class="tags">
+            @for (tag of lesson?.tags; track $index) {
+            @if($index != 0){
+            <span class="text-[#01db0144]">•</span>
+            }
+            <span class="tag">
+                {{tag}}
+            </span>
+            }
+        </div>
+    </div>
+    <div class="carrocel">
+        @for (item of lesson?.supportResources; track $index) {
+        <div class="card">
+            <h1 class="text-xl">{{item?.title}}</h1>
+            <p class="text-gray-400 text-sm">{{item.description}}</p>
+            <p class="text-sm flex gap-2 items-center"><i class="fi fi-sr-link flex"></i> <a
+                    [href]="item.url">{{item.url}}</a></p>
+        </div>
+        }
+    </div>
+    }
+</ng-template>
+<div class="blur-"></div>
+<div class="content">
+    <div class="view">
+        <ng-container *ngTemplateOutlet="lessonTemplate"></ng-container>
+    </div>
+
+    <div class="recommendations feature">
+        <div class="rec-content">
+            <input type="hidden" #value>
+            @for(recomendatiuon of $rocommendations | async; track $index){
+            <div class="card" (click)="value.value = $index + ''; select(recomendatiuon)"
+                [class.active]="value.value == $index +''">
+                <p class="text-gray-400 line-clamp-2">{{recomendatiuon?.objective}}</p>
+            </div>
+            }
+            <button (click)="apply()"
+                class="bg-[#01db01] p-4 rounded-[16px] font-bold flex items-center justify-center gap-2"
+                [ngClass]="{active: lessonMerge != undefined}">
+                <i class="fi fi-sr-star-christmas flex"></i> Aplicar recomendação de IA</button>
+        </div>
+    </div>
+</div>
+
+
+<app-lesson-ia class="feature" [mode]="'generate'" [lessonId]="($lesson | async)?.id"
+    (completed)="listRecommendations()"></app-lesson-ia>

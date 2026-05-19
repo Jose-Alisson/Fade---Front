@@ -1,0 +1,63 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  width: fit-content;
+
+  .box {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, white 10%, transparent);
+    background: color-mix(in srgb, white 5%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    flex-shrink: 0;
+    padding: 8px;
+
+    .check {
+      width: 12px;
+      height: 10px;
+      color: white;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: 0.2s;
+    }
+  }
+
+  .label {
+    font-size: 14px;
+    color: color-mix(in srgb, white 60%, transparent);
+    transition: 0.2s;
+  }
+
+  &:hover:not(.disabled) .box {
+    border-color: color-mix(in srgb, #01db01 20%, transparent);
+    background: color-mix(in srgb, #01db01 8%, transparent);
+  }
+
+  &.checked {
+    .box {
+      background: #01db01;
+      border-color: #01db01;
+    }
+
+    .check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .label {
+      color: white;
+    }
+  }
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

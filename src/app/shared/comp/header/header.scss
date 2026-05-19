@@ -1,0 +1,13 @@
+header {
+  border: 1px solid color-mix(in srgb, white 10%, transparent);
+
+  nav .actions {
+    button {
+      transition: 0.2s;
+
+      &:hover {
+        transform: scale(0.95);
+      }
+    }
+  }
+}

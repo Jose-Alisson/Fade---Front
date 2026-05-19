@@ -1,0 +1,10 @@
+<div class="text">
+    <h1 class="text-4xl font-bold">Bem-vindo de volta</h1>
+    <p>Digite seus dados para continuar.</p>
+</div>
+<div class="fields flex flex-col gap-6" [formGroup]="authForm">
+    <fade-input-field title="Email" formControlName="email" placeholder="Digite seu e-mail"></fade-input-field>
+    <fade-input-field title="Password" formControlName="password" placeholder="Digite sua senha"></fade-input-field>
+</div>
+<a [routerLink]="['/auth/register']">Não tenho acesso, <span class="text-[#01db01]"> registra-se</span></a>
+<button (click)="login()" class="bg-[#01db01] p-4 rounded-[16px] font-bold">Entrar</button>

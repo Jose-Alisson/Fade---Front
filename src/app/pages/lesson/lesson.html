@@ -1,0 +1,36 @@
+<div class="blur-"></div>
+<app-header [user]="user" class="relative z-10"></app-header>
+@if (user?.profile == 'TEACHER') {
+<!-- <section class="actions flex justify-between">&nbsp;<button>Adicionar</button></section> -->
+}
+<div class="content">
+    <section class="filter" [formGroup]="search">
+        <h1 class="text-2xl font-bold flex items-center gap-2 text-gray-300"><i class="fi fi-sr-filter-list flex"></i>
+            Aplicar Filtros</h1>
+        <fade-input-field title="Titulo" placeholder="Titulo" formControlName="title"></fade-input-field>
+        <fade-drop-down title="Disciplinas" [options]="disciplines" formControlName="discipline"></fade-drop-down>
+        <div class="checkbox flex flex-col gap-2" formArrayName="tags">
+            @for (item of tags; track $index) {
+            <fade-checkbox [title]="item" [value]="false" [formControlName]="$index"></fade-checkbox>
+            }
+        </div>
+        <button (click)="applyFilter()" class="btn-apply bg-[#01db01] p-4 rounded-[16px] font-bold">Aplicar</button>
+    </section>
+    <div>
+        <section class="cards relative z-10 sticky top-[12px]">
+            @for (lesson of lessons; track $index) {
+            <div class="card" [style.--duration]="(($index + 1) * 150) + 'ms' " (click)="viewLesson(lesson.id)">
+                <h1 class="text-2xl font-bold">{{lesson.title}}</h1>
+                <p class="text-sm text-gray-400">{{lesson.summary}}</p>
+            </div>
+            }
+            <div style="grid-column: span 2;margin-top: 22px;">
+                <app-pagination [totalPages]="pagination?.meta?.totalPages" color="#01db01"></app-pagination>
+            </div>
+        </section>
+    </div>
+</div>
+
+@if (user?.profile == 'TEACHER') {
+<app-lesson-ia [mode]="'create-with-generate'"></app-lesson-ia>
+}

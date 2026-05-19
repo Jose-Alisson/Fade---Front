@@ -1,0 +1,21 @@
+<div class="field flex flex-col rounded-[16px] relative">
+  <select
+    [attr.id]="'field-' + title()"
+    [(ngModel)]="value"
+    [disabled]="isDisabled || (!isValidSelection && value !== '')"
+    (focus)="onTouched && onTouched()"
+    (change)="onSelect(value)"
+    required
+  >
+    <option value="" disabled>{{ placeholder() }}</option>
+    
+    @for (opt of options(); track $index) {
+      <option [value]="opt.value">
+        {{ opt.label }}
+      </option>
+    }
+  </select>
+  <label for="field-{{ title() }}" class="absolute text-gray-400">
+    {{ title() }}
+  </label>
+</div>

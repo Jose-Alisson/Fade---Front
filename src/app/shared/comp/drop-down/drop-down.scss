@@ -1,0 +1,42 @@
+.field {
+  background: color-mix(in srgb, white 5%, transparent);
+  transition: 0.2s;
+  border: 1px solid color-mix(in srgb, white 10%, transparent);
+
+  label {
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    transition: 0.2s;
+    opacity: 0;
+  }
+}
+
+select {
+  border: 0;
+  outline: none;
+  background: none;
+  padding: 16px 22px 16px 10px;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+  appearance: none; // ← remove seta padrão do browser
+
+  option {
+    background: #1a1a2e; // ← cor de fundo das opções
+    color: white;
+  }
+}
+
+select:valid ~ label {
+  top: 0;
+  opacity: 1;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+// desativado
+select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

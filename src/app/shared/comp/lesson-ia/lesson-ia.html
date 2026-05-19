@@ -1,0 +1,14 @@
+<ng-template #generate>
+    <section  class="text-white w-[500px] flex flex-col gap-4" style="padding: 12px;" [formGroup]="form">
+        <p class="text-sm text-gray-400">Gere um plano de aula completo com base nas informações fornecidas, como disciplina, objetivos e conteúdos, e deixe a inteligência artificial estruturar tudo para você.</p>
+        <fade-input-field title="Titulo" placeholder="Titulo" formControlName="title"></fade-input-field>
+        <fade-input-field title="Disciplina" placeholder="Disciplina" formControlName="discipline"></fade-input-field>
+        <fade-input-field title="Objetivo" placeholder="Objectivo" formControlName="objective"></fade-input-field>
+        <fade-input-field title="Resumo" placeholder="Resumo" formControlName="summary"></fade-input-field>
+        <button (click)="createLesson()" class="bg-[transparent] border border-gray-600 p-4 rounded-[16px] font-bold"><i class="fi fi-ss-star-christmas"></i> &nbsp; Gerar Plano</button>
+    </section>
+</ng-template>
+
+<div class="ia z-50" (click)="generateIaRecommendation(generate, { title: 'Smart Assist IA'}, 'generate')">
+    <button class="ia-btn text-white"><i class="fi fi-ss-star-christmas"></i> &nbsp; Smart Assist IA</button>
+</div>

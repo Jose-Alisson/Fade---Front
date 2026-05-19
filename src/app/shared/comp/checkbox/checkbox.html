@@ -1,0 +1,8 @@
+<div class="checkbox" [class.checked]="value" [class.disabled]="isDisabled" (click)="toggle()">
+  <div class="box">
+    @if (value) {
+        <i class="fi fi-sr-check"></i>
+    }
+  </div>
+  <span class="label">{{ title() }}</span>
+</div>
