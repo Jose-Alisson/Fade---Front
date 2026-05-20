@@ -25,7 +25,7 @@ export class Login {
   login(){
     if(this.authForm.valid){
       const {email, password} = this.authForm.value
-      this.authService.login(email, password).subscribe({
+      this.authService.login(email?.trim(), password?.trim()).subscribe({
 
         next: (access: any) => {
           localStorage.setItem('token', access.token)
@@ -46,7 +46,7 @@ export class Login {
   }
 
    setServerErrors(errors: { field: string, message: string }[]) {
-    errors.forEach(({ field, message }) => {
+    errors?.forEach(({ field, message }) => {
       this.authForm.get(field)?.setErrors({ serverError: message })
       this.authForm.get(field)?.markAsTouched()
     })

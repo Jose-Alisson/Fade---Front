@@ -35,7 +35,7 @@ export class LessonIa {
 
   openModal(m: TemplateRef<any>, context?: any, id?: string) {
     this.modalService.open(m, context, id).closeEvent.subscribe(d => {
-
+      this.reset()
     })
   }
 
@@ -71,10 +71,9 @@ export class LessonIa {
           this.recommendation.generateLesson(data.id).subscribe({
             next: (recommendation) => {
               this.splashIAService.close()
+              this.close()
               this.completed.emit(true)
-            }, error: () => {
-              
-            }
+            }, error: () => {}
           })
         },
         error: (err) => {
@@ -82,6 +81,15 @@ export class LessonIa {
         }
       })
     }
+  }
+
+  close(){
+    this.modalService.close('generate')
+    this.reset()
+  }
+  
+  reset(){
+    this.form.reset()
   }
 
   setServerErrors(errors: { field: string, message: string }[]) {

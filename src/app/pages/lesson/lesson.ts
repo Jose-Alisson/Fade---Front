@@ -50,12 +50,7 @@ export class Lesson implements OnInit {
     this.userService.get().subscribe({
       next: async (me) => {
         this.user = me
-        if (me.profile == 'TEACHER') {
-          this.$lessons.next(await lastValueFrom(this.lessonService.getByAuthor()))
-        } else {
-          this.$lessons.next(await lastValueFrom(this.lessonService.list()))
-        }
-
+        this.listLessons(me)
       }
     })
 
@@ -83,6 +78,14 @@ export class Lesson implements OnInit {
         })
       }
     })
+  }
+
+  protected async listLessons(me: any) {
+    if (me.profile == 'TEACHER') {
+      this.$lessons.next(await lastValueFrom(this.lessonService.getByAuthor()))
+    } else {
+      this.$lessons.next(await lastValueFrom(this.lessonService.list()))
+    }
   }
 
   viewLesson(id: string) {
